@@ -7,51 +7,74 @@
 **Один самодостаточный `index.html`. Ноль внешних запросов. Данные не покидают устройство.**
 **One self-contained `index.html`. Zero external requests. Data never leaves your device.**
 
-🌐 **Live:** https://klyssg13.github.io/marsi-lite/
+🌐 **Live:** https://klyssg13.github.io/marsi-lite/ · 🇬🇧 **English README:** [README_EN.md](README_EN.md)
 
-<img src="docs/screens/now-dark.jpg" alt="Главный экран «Сейчас»: шкала энергии и ровно один шаг с объяснением «почему он»" width="100%">
+![Главный экран «Сейчас» на русском](docs/screens/now-dark.jpg)
 
----
+## Язык · Language
 
-## Зачем / Why
+Интерфейс двуязычный: **русский и английский**. Переключатель — в шапке (кнопка `EN` / `RU`) и в настройках. Вместе с интерфейсом переводятся объяснения, закономерности, ошибки и демонстрационный журнал; записи и фразы понимаются на обоих языках независимо от языка интерфейса. В англоязычном браузере при первом запуске интерфейс включается на английском, в остальных — на русском.
+
+The UI is bilingual: **Russian and English**. Switch it in the header (the `EN` / `RU` button) or in Settings. Explanations, patterns, error messages and the demo journal switch with it; your own records and check-in phrases are understood in both languages regardless of the UI language. On the first launch the UI starts in English in an English-language browser, and in Russian otherwise.
+
+<details>
+<summary><b>English UI screenshots</b></summary>
+
+<img src="docs/screens/en-now-dark.jpg" alt="The “Now” screen in English: the energy gauge and exactly one step with its explanation" width="100%">
+
+| | |
+|---|---|
+| <img src="docs/screens/en-checkin.jpg" alt="Check-in in English: parsed phrase, sliders and the live preview"> | <img src="docs/screens/en-session.jpg" alt="A running session with the timer"> |
+| Check-in: phrase → numbers → live preview of the step | Session: timer, pause, “Finish” |
+| <img src="docs/screens/en-patterns.jpg" alt="Patterns: cards with n and the 4×4 trust matrix"> | <img src="docs/screens/en-backlog.jpg" alt="Backlog: project accordions and atomic steps"> |
+| Patterns and the trust matrix | Backlog — the secondary section |
+
+</details>
+
+## Зачем · Why
 
 Длинный список задач — это не план, а двадцать мелких решений каждое утро. МАРСИ-lite убирает выбор: вы говорите, как себя чувствуете, — и получаете ровно один следующий шаг, который по силам именно сейчас. Система подстраивается под состояние, а не наоборот: мало энергии — короче и проще шаг, а пропустить шаг — нормально.
 
 Это практическая ветка [метода МАРСИ](https://github.com/KlysSG13/marsi-article): детерминированный движок решений вместо «просто соберись».
 
-A long task list is not a plan — it's twenty small decisions every morning. MARSI-lite removes the choice: say how you are, and get exactly one next step that fits right now. The system adapts to your state, not the other way around: low energy → a shorter, simpler step, and skipping a step is fine.
+A long task list is not a plan — it is twenty small decisions every morning. MARSI-lite removes the choice: say how you are and get exactly one next step that fits right now. The system adapts to your state, not the other way around: low energy → a shorter, simpler step, and skipping a step is fine.
 
-A practical branch of the [MARSI method](https://github.com/KlysSG13/marsi-article): a deterministic decision engine instead of “just pull yourself together”.
+It is a practical branch of the [MARSI method](https://github.com/KlysSG13/marsi-article): a deterministic decision engine instead of “just pull yourself together”.
 
-## Как это работает / How it works
+## Как это работает · How it works
 
-1. **Чекин.** Одно нажатие на микрофон — 15–30 секунд речи: «спал пять часов, энергия на троечку, тревожно, есть час». Локальный парсер превращает фразу в числа.
+1. **Чекин.** Одно нажатие на микрофон — 15–30 секунд речи: «спал пять часов, энергия на троечку, тревожно, есть час» или “slept five hours, energy at three out of ten, anxious, I have an hour”. Детерминированный парсер превращает фразу в числа; то, что не прозвучало, честно помечается ε.
 2. **Один шаг.** Жёсткий фильтр по энергии и времени, затем ранжирование. На главном экране — ровно один шаг, никаких списков.
 3. **Почему он.** Объяснение собрано из реальных чисел: сколько шагов отсечено, вес победителя, вклад срочности, ценности и доверия.
 4. **Сессия.** Таймер на timestamp'ах — переживает перезагрузку страницы.
 5. **Один тап.** «Зашло» / «Не зашло» — индекс доверия плавно пересчитывается.
 6. **Дальше.** Следующий один шаг — или спокойное «на сегодня достаточно».
 
-One tap on the mic → 15–30 seconds of speech → numbers → one step → “why this one” in real figures → a timestamp-based timer → a single-tap outcome that updates the trust index → the next single step.
+1. **Check-in.** One tap on the mic — 15–30 seconds of speech. A deterministic parser turns the phrase into numbers; whatever was not said is honestly marked ε.
+2. **One step.** Hard filters by energy and time, then ranking. The main screen always shows exactly one step, never a list.
+3. **Why this one.** The explanation is built from real figures: how many steps were cut, the winner’s weight, the input of urgency, value and trust.
+4. **Session.** A timestamp-based timer that survives a page reload.
+5. **One tap.** “Worked” / “Didn’t work” — the trust index is recalculated smoothly.
+6. **Next.** The next single step — or a calm “Enough for today”.
 
-## Формула / The math
+## Формула · The math
 
 ```
-score = 0.45·срочность + 0.35·ценность + 0.20·trust(тип, время суток) + moodBonus + focusBonus − skipCooldown
+score = 0.45·urgency + 0.35·value + 0.20·trust(type, daypart) + moodBonus + focusBonus − skipCooldown
 
-localRate = (good + 1) / (good + bad + 2)                 # Beta-сглаживание
-trust     = (n·localRate + 3·rate(тип)) / (n + 3)          # shrinkage к типу нагрузки
+localRate = (good + 1) / (good + bad + 2)                 # Beta smoothing
+trust     = (n·localRate + 3·rate(type)) / (n + 3)          # shrinkage toward the load type
 ```
 
 Сначала шаги отсекаются жёстко: `r ≤ energy_budget` и `estMin ≤ time_budget`. Если ничего не прошло — берётся самый короткий или самый лёгкий шаг, и об этом говорится прямо.
 
 First the hard filters: `r ≤ energy_budget` and `estMin ≤ time_budget`. If nothing passes, the shortest or the lightest step is taken — and the explanation says so.
 
-## Что умеет / Features
+## Что умеет · Features
 
 | | |
 |---|---|
-| **Чекин** | Голос (SpeechRecognition, ru-RU; авто-стоп по тишине 1.2 с, кап 30 с), текст или вручную: 4 ползунка, степпер сна, чипы настроения. Превью «что будет выбрано» пересчитывается, пока двигаются ползунки. |
+| **Чекин** | Голос (SpeechRecognition, ru-RU / en-US; авто-стоп по тишине 1.2 с, кап 30 с), текст или вручную: 4 ползунка, степпер сна, чипы настроения. Превью «что будет выбрано» пересчитывается, пока двигаются ползунки. |
 | **ε вместо догадок** | Не прозвучало — значит неизвестно: поле помечается ε, селектор подставляет осторожный дефолт и говорит об этом в объяснении. |
 | **Селектор** | Фильтр энергии, фильтр времени, ранжирование с доверием, бонусами настроения и фокуса. Вывод никогда не пустой. |
 | **Доверие** | Индекс «тип нагрузки × время суток»: растёт и падает плавно, без скачков на малых выборках. |
@@ -60,11 +83,24 @@ First the hard filters: `r ≤ energy_budget` and `estMin ≤ time_budget`. If n
 | **Бэклог** | Вторичный раздел: проекты-аккордеоны, полный CRUD, live-поиск, фильтры, сортировка, drag-and-drop и кнопки ↑/↓, массовый выбор с undo, сохранённые виды. |
 | **LLM — опционально** | OpenAI-совместимый парсер, выключен по умолчанию; таймаут 8 с, одна повторная попытка, детерминированный fallback с тостом. Без LLM работает всё. |
 | **Данные** | IndexedDB (резервная копия — localStorage), экспорт/импорт одного JSON с голосовыми заметками, демо-журнал на 21 день и «Начать свой журнал» в один клик. |
+| **Язык** | Русский и английский: интерфейс, объяснения, закономерности, демонстрационный журнал. |
 | **Оформление** | Тёмная и светлая темы, тихие WebAudio-сигналы с mute, тосты с undo, фокус-трап, aria-live, 360px без горизонтального скролла, reduced-motion. |
 
-*Voice check-in · ε instead of guessing · hard energy/time filters · explainable ranking · trust index (type × daypart) · passive state↔output patterns · “not now” reschedule · secondary backlog CRUD · optional LLM parser with deterministic fallback · IndexedDB + JSON export.*
+| | |
+|---|---|
+| **Check-in** | Voice (SpeechRecognition, ru-RU / en-US; auto-stop after 1.2 s of silence, 30 s cap), text or manual: 4 sliders, a sleep stepper, mood chips. The “what will be chosen” preview recalculates as the sliders move. |
+| **ε instead of guessing** | Not said means unknown: the field is marked ε, the selector uses a cautious default and says so in the explanation. |
+| **Selector** | Energy filter, time filter, ranking with trust, mood and focus bonuses. The output is never empty. |
+| **Trust** | A “load type × time of day” index that rises and falls smoothly, with no jumps on small samples. |
+| **Patterns** | Passive, from check-ins and sessions: sleep and deep steps, late bedtime and the next day, your best window, energy and the share of “worked” by time of day. An insight appears only at n ≥ 5, otherwise an honest “accumulating”. A 4×4 matrix, Markdown and JSON export. |
+| **“Not now”** | Defers the step for 2 hours and instantly picks another. A reason (“tired / not it / no time”) adjusts the budget for one choice. |
+| **Backlog** | The secondary section: project accordions, full CRUD, live search, filters, sorting, drag-and-drop plus ↑/↓ buttons, bulk selection with undo, saved views. |
+| **Optional LLM** | An OpenAI-compatible parser, off by default; 8 s timeout, one retry, a deterministic fallback with a toast. Everything works without it. |
+| **Data** | IndexedDB (localStorage mirror), export/import of a single JSON with voice notes, a 21-day demo journal and “Start my own journal” in one click. |
+| **Language** | Russian and English: the UI, explanations, patterns and the demo journal. |
+| **Look and feel** | Dark and light themes, quiet WebAudio signals with mute, toasts with undo, focus trap, aria-live, no horizontal scroll at 360px, reduced-motion. |
 
-## Экраны / Screens
+## Экраны · Screens
 
 | | |
 |---|---|
@@ -81,42 +117,46 @@ First the hard filters: `r ≤ energy_budget` and `estMin ≤ time_budget`. If n
   <img src="docs/screens/mobile-patterns.jpg" alt="Мобильный: закономерности" width="31%">
 </p>
 
-## Приватность / Privacy
+## Приватность · Privacy
 
 Всё считается и хранится на устройстве: IndexedDB (метаданные и голосовые заметки), резервная копия в localStorage. Никаких аккаунтов, аналитики, CDN и шрифтов с Google Fonts. Распознаванием речи занимается встроенный движок браузера. Ключ LLM (если задан) хранится только на устройстве.
 
-Everything is computed and stored on the device: IndexedDB for metadata and voice notes, with a localStorage mirror. No accounts, analytics, CDNs or Google Fonts. Speech recognition is done by the browser's own engine. The LLM key (if any) stays on the device.
+Everything is computed and stored on the device: IndexedDB for metadata and voice notes, with a localStorage mirror. No accounts, analytics, CDNs or Google Fonts. Speech recognition is done by the browser’s own engine. The LLM key (if any) stays on the device.
 
-## Запуск / Run
+## Запуск · Run
 
 - **Онлайн:** https://klyssg13.github.io/marsi-lite/
 - **Офлайн:** скачать `index.html` и открыть двойным кликом — файл работает по `file://` без сети.
 - При первом запуске заполняется демо-журнал на 21 день, чтобы закономерности были видны сразу. Кнопка «Начать свой журнал» в настройках убирает демо и оставляет только ваши записи.
 
-**Online:** the link above. **Offline:** download `index.html` and double-click it — it works over `file://` without a network. The first launch seeds a 21-day demo journal so the patterns are visible immediately; “Начать свой журнал” in settings removes the demo and keeps only your own records.
+- **Online:** the link above.
+- **Offline:** download `index.html` and double-click it — it works over `file://` without a network.
+- The first launch seeds a 21-day demo journal so the patterns are visible immediately. “Start my own journal” in Settings removes the demo and keeps only your own records.
 
-## Горячие клавиши / Shortcuts
+## Горячие клавиши · Shortcuts
 
-| Клавиша | Действие |
+| Клавиша · Key | Действие · Action |
 |---|---|
-| `N` | Новый чекин |
-| `Space` | Старт / пауза сессии (вне полей ввода) |
-| `Esc` | Закрыть окно или панель |
+| `N` | Новый чекин · New check-in |
+| `Space` | Старт / пауза сессии вне полей ввода · Start / pause the session outside inputs |
+| `Esc` | Закрыть окно или панель · Close the window or panel |
 
-## Архитектура / Architecture
+## Архитектура · Architecture
 
-Каждая функция — изолированный блок: чистая логика (объект из pure-функций без DOM) + UI в виде Custom Element (`marsi-*`, light DOM). Регистрация — `Marsi.registerBlock({ id, tag, logic, element })`. Блоки общаются только через единый store (именованные actions) и событийную шину.
+Каждая функция — изолированный блок: чистая логика (объект из pure-функций без DOM) + UI в виде Custom Element (`marsi-*`, light DOM). Регистрация — `Marsi.registerBlock({ id, tag, logic, element })`. Блоки общаются только через единый store (именованные actions) и событийную шину. Все строки интерфейса проходят через `tr()` (блок `core-i18n`); логика никогда не сравнивает переведённые строки.
 
-| Слой | Блоки |
+| Слой · Layer | Блоки · Blocks |
 |---|---|
-| Ядро | `core-store`, `core-bus`, `core-parse`, `core-selector`, `core-trust`, `core-patterns`, `core-audio`, `core-ui` |
-| Экраны | `now-view`, `checkin-view`, `backlog-view`, `patterns-view`, `journal-view`, `settings-panel`, `export-import` |
-| Служебные | `app-shell`, `demo-seed` |
+| Ядро · Core | `core-store`, `core-bus`, `core-i18n`, `core-parse`, `core-selector`, `core-trust`, `core-patterns`, `core-audio`, `core-ui` |
+| Экраны · Views | `now-view`, `checkin-view`, `backlog-view`, `patterns-view`, `journal-view`, `settings-panel`, `export-import` |
+| Служебные · Service | `app-shell`, `demo-seed` |
 
-Контракт блока и инструкция «как вынести блок в любой фронтенд» — в комментарии в начале `index.html`. Границы блоков помечены баннерами `/* ===== BLOCK: <id> ===== */`.
+Контракт блока и инструкция «как вынести блок в любой фронтенд» — в комментарии в начале `index.html` (на русском и английском). Границы блоков помечены баннерами `/* ===== BLOCK: <id> ===== */`.
 
-Each feature is an isolated block: pure logic (an object of DOM-free functions) plus a Custom Element (`marsi-*`, light DOM), registered with `Marsi.registerBlock({ id, tag, logic, element })`. Blocks talk only through a single store (named actions) and an event bus. The block contract and the “extract a block into any frontend” guide are in the comment at the top of `index.html`.
+Each feature is an isolated block: pure logic (an object of DOM-free functions) plus a Custom Element (`marsi-*`, light DOM), registered with `Marsi.registerBlock({ id, tag, logic, element })`. Blocks talk only through a single store (named actions) and an event bus. Every UI string goes through `tr()` (block `core-i18n`); logic never compares translated strings.
 
-## Лицензия / License
+The block contract and the “extract a block into any frontend” guide are in the comment at the top of `index.html` (in Russian and English). Block boundaries are marked with `/* ===== BLOCK: <id> ===== */` banners.
+
+## Лицензия · License
 
 MIT © 2026 KlysSG13
