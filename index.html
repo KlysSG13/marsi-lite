@@ -800,7 +800,6 @@ html.has-layer{overflow:hidden}
   .app-demo-long{display:none}
   .app-demo-short{display:inline}
   .app-demo{padding:1px 8px}
-@media (max-width:480px){
   .pat-heat-row{grid-template-columns:66px repeat(4,minmax(0,1fr));gap:4px}
   .pat-heat-cell{padding:8px 2px;min-height:54px}
   .pat-heat-val b{font-size:15px}
@@ -5155,8 +5154,9 @@ class MarsiApp extends HTMLElement {
   _mount(view, force) {
     if (!Marsi.store.isReady()) return;
     const first = this._main.firstChild;
-    /* тот же экран уже смонтирован без новых опций — не пересобираем (нет лишних циклов) */
-    if (!force && this._view === view && first && first.isConnected && !Marsi.takeNavOpts()) return;
+    /* тот же экран уже смонтирован без новых опций — не пересобираем (нет лишних циклов).
+       Опции читаются без потребления (peek): их заберёт сам экран при монтировании. */
+    if (!force && this._view === view && first && first.isConnected && !Marsi._navOpts) return;
     this._view = view;
     this._main.replaceChildren(document.createElement(TAGS[view]));
     this._markActive(view);
