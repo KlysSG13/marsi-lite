@@ -5,7 +5,7 @@
    приложение по-прежнему ничего не отправляет наружу без ведома пользователя.
    При изменении index.html подними номер версии CACHE — старый кэш удалится сам. */
 'use strict';
-const CACHE = 'marsi-lite-v1';
+const CACHE = 'marsi-lite-v2';
 const ASSETS = [
   './',
   './index.html',
