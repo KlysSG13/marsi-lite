@@ -11,6 +11,31 @@
 
 ![Главный экран «Сейчас» на русском](docs/screens/now-dark.jpg)
 
+## Установка как приложение · Install as an app
+
+МАРСИ-lite — PWA: откройте [живую страницу](https://klyssg13.github.io/marsi-lite/) один раз и установите её как обычное приложение — иконка появится в меню приложений, интерфейс откроется без адресной строки, а после первого открытия приложение работает офлайн (service worker кэширует страницу). Без магазинов приложений и сторонних скачиваний: приложение живёт на GitHub Pages.
+
+MARSI-lite is a PWA: open the [live page](https://klyssg13.github.io/marsi-lite/) once and install it as a regular app — an icon appears in the app menu, the UI opens without the browser bar, and after the first opening the app works offline (a service worker caches the page). No app stores and no third-party downloads: the app lives on GitHub Pages.
+
+| Платформа · Platform | Как установить · How to install |
+|---|---|
+| Android · Chrome | Меню **⋮ → «Установить приложение»** · Menu **⋮ → “Install app”** |
+| iPhone / iPad · Safari | **Поделиться → «На экран “Домой”»** · **Share → “Add to Home Screen”** |
+| Windows / macOS · Chrome, Edge | Значок установки **⊕** в адресной строке → **«Установить»** · The **⊕** install icon in the address bar → **“Install”** |
+| Firefox | Установка PWA не поддерживается — откройте как обычную вкладку и добавьте закладку · PWA install is not supported — keep it as a regular tab and bookmark it |
+
+Что важно знать:
+
+- **Обновления приходят сами**: приложение тихо обновляется при каждом открытии (stale-while-revalidate); принудительно — закрыть и снова открыть.
+- **Офлайн**: всё работает без сети, кроме голосового ввода — распознавание речи делает движок браузера, и ему нужен интернет; чекин текстом и вручную работает офлайн.
+- **Данные** хранятся только на устройстве. Не удаляйте данные сайта в браузере — вместе с ними удалится журнал; страховка — «Настройки → Экспорт JSON».
+- **Свой экземпляр**: форкните репозиторий и включите Settings → Pages (ветка `main`) — приложение появится на вашем адресе `https://<аккаунт>.github.io/marsi-lite/` с вашими данными.
+
+- **Updates arrive on their own**: the app refreshes quietly on every opening (stale-while-revalidate); force it by closing and reopening the app.
+- **Offline**: everything works without a network except the voice input — speech recognition is done by the browser’s engine and needs the internet; text and manual check-ins work offline.
+- **Your data** stays on the device only. Do not wipe the site data in the browser — that would erase the journal; “Settings → Export JSON” is the safety copy.
+- **Your own copy**: fork the repository and enable Settings → Pages (the `main` branch) — the app appears at `https://<account>.github.io/marsi-lite/` with your own data.
+
 ## Язык · Language
 
 Интерфейс двуязычный: **русский и английский**. Переключатель — в шапке (кнопка `EN` / `RU`) и в настройках. Вместе с интерфейсом переводятся объяснения, закономерности, ошибки и демонстрационный журнал; записи и фразы понимаются на обоих языках независимо от языка интерфейса. В англоязычном браузере при первом запуске интерфейс включается на английском, в остальных — на русском.
@@ -125,12 +150,14 @@ Everything is computed and stored on the device: IndexedDB for metadata and voic
 
 ## Запуск · Run
 
-- **Онлайн:** https://klyssg13.github.io/marsi-lite/
+- **Онлайн:** https://klyssg13.github.io/marsi-lite/ — там же устанавливается как приложение (раздел «Установка» выше).
 - **Офлайн:** скачать `index.html` и открыть двойным кликом — файл работает по `file://` без сети.
+- **Свой хостинг:** просто положите файлы репозитория на любой статический сервер (GitHub Pages, Netlify, …) — состав PWA-файлов и правила обновления кэша описаны в [README-PWA.md](README-PWA.md).
 - При первом запуске заполняется демо-журнал на 21 день, чтобы закономерности были видны сразу. Кнопка «Начать свой журнал» в настройках убирает демо и оставляет только ваши записи.
 
-- **Online:** the link above.
+- **Online:** the link above; it also installs as an app (see the “Install” section above).
 - **Offline:** download `index.html` and double-click it — it works over `file://` without a network.
+- **Your own hosting:** just put the repository files on any static server (GitHub Pages, Netlify, …) — the PWA file set and cache update rules are described in [README-PWA.md](README-PWA.md).
 - The first launch seeds a 21-day demo journal so the patterns are visible immediately. “Start my own journal” in Settings removes the demo and keeps only your own records.
 
 ## Горячие клавиши · Shortcuts

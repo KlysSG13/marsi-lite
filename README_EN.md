@@ -8,6 +8,24 @@
 
 <img src="docs/screens/en-now-dark.jpg" alt="The “Now” screen: the energy gauge and exactly one step with its explanation" width="100%">
 
+## Install as an app
+
+MARSI-lite is a PWA: open the [live page](https://klyssg13.github.io/marsi-lite/) once and install it as a regular app — an icon appears in the app menu, the UI opens without the browser bar, and after the first opening the app works offline (a service worker caches the page). No app stores and no third-party downloads: the app lives on GitHub Pages.
+
+| Platform | How to install |
+|---|---|
+| Android · Chrome | Menu **⋮ → “Install app”** |
+| iPhone / iPad · Safari | **Share → “Add to Home Screen”** |
+| Windows / macOS · Chrome, Edge | The **⊕** install icon in the address bar → **“Install”** |
+| Firefox | PWA install is not supported — keep it as a regular tab and bookmark it |
+
+Worth knowing:
+
+- **Updates arrive on their own**: the app refreshes quietly on every opening (stale-while-revalidate); force it by closing and reopening the app.
+- **Offline**: everything works without a network except the voice input — speech recognition is done by the browser’s engine and needs the internet; text and manual check-ins work offline.
+- **Your data** stays on the device only. Do not wipe the site data in the browser — that would erase the journal; “Settings → Export JSON” is the safety copy.
+- **Your own copy**: fork the repository and enable Settings → Pages (the `main` branch) — the app appears at `https://<account>.github.io/marsi-lite/` with your own data.
+
 ## Language
 
 The UI is bilingual: **Russian and English**. Switch it in the header (the `RU` / `EN` button) or in Settings. Explanations, patterns, error messages and the demo journal switch with it; your own records and check-in phrases are understood in both languages regardless of the UI language. On the first launch the UI starts in English in an English-language browser, and in Russian otherwise.
@@ -76,8 +94,9 @@ Everything is computed and stored on the device: IndexedDB for metadata and voic
 
 ## Run
 
-- **Online:** https://klyssg13.github.io/marsi-lite/
+- **Online:** https://klyssg13.github.io/marsi-lite/ — it also installs as an app (see the “Install as an app” section above).
 - **Offline:** download `index.html` and double-click it — it works over `file://` without a network.
+- **Your own hosting:** just put the repository files on any static server (GitHub Pages, Netlify, …) — the PWA file set and cache update rules are described in [README-PWA.md](README-PWA.md).
 - The first launch seeds a 21-day demo journal so the patterns are visible immediately. “Start my own journal” in Settings removes the demo and keeps only your own records.
 
 ## Shortcuts
