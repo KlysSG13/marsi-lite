@@ -6,6 +6,13 @@
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="МАРСИ-lite — энерго-диспетчер микрошагов: голосовой чекин состояния → ровно один следующий шаг с объяснением в числах. Один HTML-файл, работает офлайн, данные не покидают устройство.">
 <meta name="theme-color" content="#120F1A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="МАРСИ">
+<meta name="application-name" content="МАРСИ">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'><defs><linearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'1'%20x2%3D'1'%20y2%3D'0'><stop%20offset%3D'0'%20stop-color%3D'#5B8DEF'%2F><stop%20offset%3D'.5'%20stop-color%3D'#2FD4C4'%2F><stop%20offset%3D'1'%20stop-color%3D'#F6B73C'%2F><%2FlinearGradient><%2Fdefs><rect%20x%3D'2'%20y%3D'2'%20width%3D'28'%20height%3D'28'%20rx%3D'9'%20fill%3D'url(#g)'%2F><path%20d%3D'M9.5%2021.5a7.5%207.5%200%201%201%2013%200'%20fill%3D'none'%20stroke%3D'#120F1A'%20stroke-width%3D'2.6'%20stroke-linecap%3D'round'%2F><circle%20cx%3D'16'%20cy%3D'21'%20r%3D'2.2'%20fill%3D'#120F1A'%2F><%2Fsvg>">
 <link rel="canonical" href="https://klyssg13.github.io/marsi-lite/">
 <meta property="og:type" content="website">
@@ -30,6 +37,8 @@
 localStorage). Распознаванием речи занимается только встроенный движок браузера. LLM —
 по желанию, выключен по умолчанию: без него всё работает на детерминированном ядре.
 Интерфейс двуязычный (русский / English): переключатель — в шапке и в настройках.
+PWA-установка (манифест, service worker, иконки: manifest.webmanifest, sw.js, icons/) —
+опциональные соседи этого файла: без них он по-прежнему полностью самодостаточен.
 
 КОНТРАКТ БЛОКА
 • Каждый блок = «чистая логика» (объект из pure-функций: состояние и данные приходят
@@ -816,6 +825,13 @@ html.has-layer{overflow:hidden}
   .sess .now-ctas{justify-content:center}
   .math-row{grid-template-columns:96px minmax(0,1fr) auto}
 }
+/* ===== PWA: standalone-режим («Установить приложение» / «На экран Домой») =====
+   В iOS-оболочке вьюпорт уходит под статус-бар: шапка дорастает до него размытым фоном,
+   контент и сайдбар сдвигаются вниз. В обычном браузере инсет = 0 и правила — no-op. */
+.app-header{height:calc(var(--h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.app-body{padding-top:calc(var(--h) + env(safe-area-inset-top,0px))}
+.app-side{top:calc(var(--h) + env(safe-area-inset-top,0px))}
+.chk-preview{top:calc(var(--h) + env(safe-area-inset-top,0px) + 20px)}
 </style>
 </head>
 <body>
@@ -5244,6 +5260,20 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else boot();
 })();
 
+</script>
+<script>
+/* PWA: регистрация service worker — только по http(s) (GitHub Pages, localhost).
+   При запуске с file:// двойным кликом регистрация пропускается: файл остаётся самодостаточным. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var host = location.hostname;
+  if (location.protocol !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function (err) {
+      console.warn('[МАРСИ] service worker не зарегистрирован:', err);
+    });
+  });
+})();
 </script>
 </body>
 </html>

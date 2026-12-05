@@ -1,0 +1,37 @@
+{
+  "id": "marsi-lite",
+  "name": "МАРСИ-lite · Энерго-диспетчер микрошагов",
+  "short_name": "МАРСИ",
+  "description": "Энерго-диспетчер микрошагов: голосовой чекин состояния → ровно один следующий шаг с объяснением в числах. Работает офлайн, данные не покидают устройство.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120F1A",
+  "theme_color": "#120F1A",
+  "categories": ["productivity", "health"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "docs/screenshot-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "alt": "Экран «Сейчас»: один рекомендуемый микрошаг с обоснованием"
+    },
+    {
+      "src": "docs/screenshot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "alt": "МАРСИ-lite на широком экране"
+    }
+  ]
+}
